@@ -16,20 +16,29 @@ export class ChristmasLights {
 }
 
 export class Area {
+  constructor(private start: Point, private end: Point) {
+
+  }
+
   static from(start: Point) {
     return {
       to: (end: Point) => {
-        return new Area()
+        return new Area(start, end)
       },
     }
   }
 
   size() {
-    return 1
+    return (this.end.x + 1) * (this.end.y + 1)
   }
 
 }
 
 export class Point {
-  static at(arg0: number, arg1: number): any {}
+
+  constructor(public x: number, public y: number){}
+
+  static at(x: number, y: number): Point {
+    return new Point(x, y)
+  }
 }

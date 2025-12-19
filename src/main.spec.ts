@@ -33,13 +33,23 @@ describe("Default test", () => {
 
 describe("Area", () => {
 
-  it("the size of the area", () => {
+  it("the size of the area to be 1 ", () => {
       
     const area = Area.from(Point.at(0, 0)).to(Point.at(0, 0))
 
     const size = area.size()
 
     expect(size).toBe(1)
+
+  })
+
+  it("the size of the area to be 4", () => {
+      
+    const area = Area.from(Point.at(0, 0)).to(Point.at(1, 1))
+
+    const size = area.size()
+
+    expect(size).toBe(4)
 
   })
 
