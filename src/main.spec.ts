@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { Area, ChristmasLights, Point } from "./main.js"
 
 describe("Default test", () => {
-  it("should have 0 lights on", () => {
+  it("starts with 0 lights on", () => {
     const grid = new ChristmasLights()
 
     const ammount = grid.countLights()
@@ -40,6 +40,14 @@ describe("Default test", () => {
     grid.turnOn(Area.from(Point.at(0, 0)).to(Point.at(0, 999)))
 
     expect(grid.countLights()).toEqual(1000)
+  })
+
+  it("should turn on 1", () => {
+    const grid = new ChristmasLights()
+
+    grid.turnOn(Area.from(Point.at(0, 0)).to(Point.at(1, 0)))
+
+    expect(grid.countLights()).toEqual(2)
   })
 })
 

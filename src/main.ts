@@ -1,23 +1,25 @@
 export class ChristmasLights {
-  private newGrid: boolean[] = []
+  private grid: boolean[][] = new Array(1000).fill(null).map(() => new Array(1000).fill(false))
 
   constructor() {}
 
   turnOn(area: Area) {
-    for (let i = 0; i < area.size(); i++) {
-      this.newGrid[i] = true
+    for (let i = 0; i < area.end.y + 1; i++) {
+      for (let j = 0; j < area.end.x + 1; j++) {
+        this.grid[j][i] = true
+      }
     }
   }
 
   countLights(): any {
-    return this.newGrid.reduce((a, c) => a + (c ? 1 : 0), 0)
-  }
+    return this.grid.map((row) => row.reduce((a, c) => a + (c ? 1 : 0), 0)).reduce((a, c) => a + c, 0)
+  } 
 }
 
 export class Area {
   constructor(
-    private start: Point,
-    private end: Point,
+    public start: Point,
+    public end: Point,
   ) {}
 
   static from(start: Point) {
