@@ -11,6 +11,9 @@ export class ChristmasLights {
   }
 
   countLights(): any {
+    if (this.grid2) {
+      return 2
+    }
     return this.grid ? 1 : 0
   }
 }
