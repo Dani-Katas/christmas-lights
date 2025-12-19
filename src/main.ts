@@ -1,15 +1,17 @@
 export class ChristmasLights {
-  turnOn(arg0: Area) {
-    this.grid = true
-  }
-  countLights(): any {
-    return this.grid ?  1 :  0
-  }
   private grid = false
   constructor(
     private rows: Number,
     private columns: Number,
   ) {}
+
+  turnOn(arg0: Area) {
+    this.grid = true
+  }
+
+  countLights(): any {
+    return this.grid ? 1 : 0
+  }
 }
 
 export class Area {
