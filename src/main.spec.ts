@@ -34,39 +34,37 @@ describe("Default test", () => {
     expect(grid.countLights()).toEqual(3)
   })
 
+  it("should turn on 1000", () => {
+    const grid = new ChristmasLights()
+
+    grid.turnOn(Area.from(Point.at(0, 0)).to(Point.at(0, 999)))
+
+    expect(grid.countLights()).toEqual(1000)
+  })
 })
 
-
 describe("Area", () => {
-
   it("the size of the area to be 1 ", () => {
-      
     const area = Area.from(Point.at(0, 0)).to(Point.at(0, 0))
 
     const size = area.size()
 
     expect(size).toBe(1)
-
   })
 
   it("the size of the area to be 4", () => {
-      
     const area = Area.from(Point.at(0, 0)).to(Point.at(1, 1))
 
     const size = area.size()
 
     expect(size).toBe(4)
-
   })
 
   it("the size of the area to be 1", () => {
-      
     const area = Area.from(Point.at(1, 1)).to(Point.at(1, 1))
 
     const size = area.size()
 
     expect(size).toBe(1)
-
   })
-
 })
