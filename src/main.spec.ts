@@ -49,6 +49,14 @@ describe("Default test", () => {
 
     expect(grid.countLights()).toEqual(2)
   })
+
+  it("should turn on 1xxx", () => {
+    const grid = new ChristmasLights()
+
+    grid.turnOn(Area.from(Point.at(1, 1)).to(Point.at(1, 1)))
+
+    expect(grid.countLights()).toEqual(1)
+  })
 })
 
 describe("Area", () => {

@@ -4,8 +4,8 @@ export class ChristmasLights {
   constructor() {}
 
   turnOn(area: Area) {
-    for (let i = 0; i < area.end.y + 1; i++) {
-      for (let j = 0; j < area.end.x + 1; j++) {
+    for (let i = area.start.y; i < area.end.y + 1; i++) {
+      for (let j = area.start.x; j < area.end.x + 1; j++) {
         this.grid[j][i] = true
       }
     }
