@@ -53,4 +53,14 @@ describe("Area", () => {
 
   })
 
+  it("the size of the area to be 1", () => {
+      
+    const area = Area.from(Point.at(1, 1)).to(Point.at(1, 1))
+
+    const size = area.size()
+
+    expect(size).toBe(1)
+
+  })
+
 })

@@ -29,7 +29,7 @@ export class Area {
   }
 
   size() {
-    return (this.end.x + 1) * (this.end.y + 1)
+    return (Math.abs(this.end.x - this.start.x) + 1) * (Math.abs(this.end.y - this.start.y) + 1)
   }
 
 }
