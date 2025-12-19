@@ -1,9 +1,6 @@
 export class ChristmasLights {
   private grid = false
-  constructor(
-    private rows: Number,
-    private columns: Number,
-  ) {}
+  constructor() {}
 
   turnOn(arg0: Area) {
     this.grid = true

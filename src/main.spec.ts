@@ -3,7 +3,7 @@ import { Area, ChristmasLights, Point } from "./main.js"
 
 describe("Default test", () => {
   it("should have 0 lights on", () => {
-    const grid = new ChristmasLights(5, 5)
+    const grid = new ChristmasLights()
 
     const ammount = grid.countLights()
 
@@ -11,7 +11,7 @@ describe("Default test", () => {
   })
 
   it("should turn on 0,0", () => {
-    const grid = new ChristmasLights(5, 5)
+    const grid = new ChristmasLights()
 
     grid.turnOn(Area.from(Point.at(0, 0)).to(Point.at(0, 0)))
 
