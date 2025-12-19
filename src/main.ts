@@ -1,30 +1,29 @@
 export class ChristmasLights {
-  private grid = false
-  private grid2 = false
-  private grid3 = false
+  private newGrid = [false, false, false]
+
   constructor() {}
 
   turnOn(arg0: Area) {
-    this.grid = true
+    this.newGrid[0] = true
     if (arg0.size() == 2) {
-      this.grid2 = true
+      this.newGrid[1] = true
     }
 
     if (arg0.size() == 3) {
-      this.grid3 = true
+      this.newGrid[2] = true
     }
   }
 
   countLights(): any {
-    if (this.grid2) {
+    if (this.newGrid[1]) {
       return 2
     }
 
-    if (this.grid3) {
+    if (this.newGrid[2]) {
       return 3
     }
 
-    return this.grid ? 1 : 0
+    return this.newGrid[0] ? 1 : 0
   }
 }
 
