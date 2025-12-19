@@ -1,9 +1,13 @@
 export class ChristmasLights {
   private grid = false
+  private grid2 = false
   constructor() {}
 
   turnOn(arg0: Area) {
     this.grid = true
+    if (arg0.size() == 2) {
+      this.grid2 = true
+    }
   }
 
   countLights(): any {
@@ -19,6 +23,11 @@ export class Area {
       },
     }
   }
+
+  size() {
+    return 1
+  }
+
 }
 
 export class Point {
